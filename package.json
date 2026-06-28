@@ -1,0 +1,29 @@
+{
+  "name": "metis-policy",
+  "version": "0.1.0",
+  "description": "Evidence-backed routing policy for Metis.",
+  "type": "module",
+  "bin": {
+    "metis-policy": "./dist/src/cli.js"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "examples",
+    "src/schema/json",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "demo": "npm run build && node dist/src/cli.js import examples/metis-qwen3-8b-leaderboard-payload.json --out profile.json --connect-provider anthropic:claude-sonnet-4-6:frontier:200000 && node dist/src/cli.js decide --profile profile.json --prompt \"Summarise these notes into five bullets.\" --out decision.json"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

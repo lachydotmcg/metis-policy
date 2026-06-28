@@ -1,0 +1,140 @@
+{
+  "payload_version": "0.1.2",
+  "schema_version": "0.1.1",
+  "created_at": "2026-06-28T12:00:00+10:00",
+  "metis_version": "0.1.9",
+  "display_name": "example",
+  "submitted_by": {
+    "username": "example",
+    "anonymous": false,
+    "label": "example"
+  },
+  "submission": {
+    "source": "metis-cli",
+    "client": "metis-cli",
+    "client_version": "0.1.9"
+  },
+  "run": {
+    "run_id": "example-qwen3-8b",
+    "suite_dir": "v1",
+    "suite_version": "1.0",
+    "models": [
+      "qwen3:8b"
+    ],
+    "backend": {
+      "name": "ollama",
+      "version": "0.30.11",
+      "settings": {}
+    },
+    "options": {
+      "temperature": 0,
+      "seed": 1234,
+      "num_ctx": 8192
+    },
+    "repeats": 5,
+    "include": null,
+    "schedule": "rotating-block",
+    "preflight": {
+      "forced": false
+    },
+    "started_at": "2026-06-28T11:00:00+10:00",
+    "finished_at": "2026-06-28T11:45:00+10:00",
+    "generations": 105,
+    "generation_errors": 0
+  },
+  "machine": {
+    "fingerprint_id": "example-fp",
+    "cpu": "AMD Ryzen 5 5500",
+    "ram_total_gb": 31.9,
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 3060",
+        "vram": "8192 MiB",
+        "driver": "example"
+      }
+    ],
+    "os": "Windows-11",
+    "python": "3.14.4"
+  },
+  "summary": {
+    "models": [
+      {
+        "model": "qwen3:8b",
+        "mean_quality": 0.8718,
+        "coverage_90": 0.81,
+        "tasks_scored": 21,
+        "generations_scored": 105,
+        "category_means": {
+          "agentic": 0.72,
+          "coding": 0.94,
+          "instruction_following": 0.86,
+          "reasoning": 0.9,
+          "summarisation": 0.93
+        },
+        "mean_decode_tps": 38.1,
+        "mean_prefill_tps": 760.4,
+        "mean_ttft_s": 0.48,
+        "mean_wall_s": 19.4,
+        "mean_output_tokens": 610.5,
+        "mean_prompt_tokens": 420.25,
+        "mean_vram_peak_mb": 7610,
+        "mean_energy_j": 3100
+      }
+    ],
+    "judge_scores_applied": 0,
+    "saturation": {
+      "run": "example",
+      "ceiling": 0.99,
+      "category_threshold": 0.95,
+      "reference_model": "claude-sonnet-4-6",
+      "reference_saturated": true,
+      "per_model": {
+        "qwen3:8b": {
+          "mean_score": 0.8718,
+          "tasks": 21,
+          "tasks_at_ceiling": 11,
+          "frac_tasks_at_ceiling": 0.52,
+          "categories_saturated": [
+            "coding"
+          ],
+          "frac_categories_saturated": 0.2,
+          "headroom": 0.1282,
+          "saturated": false
+        }
+      }
+    }
+  },
+  "verification": {
+    "artifact_sha256": {
+      "manifest.json": "example-manifest-hash",
+      "fingerprint.json": "example-fingerprint-hash",
+      "scores.jsonl": "example-scores-hash",
+      "report.md": "example-report-hash",
+      "saturation.json": "example-saturation-hash"
+    },
+    "score_rows": 105,
+    "record_rows_source": 105,
+    "records_jsonl_included": false,
+    "raw_outputs_included": false,
+    "server_checks": [
+      "recompute artifact_sha256 from uploaded files",
+      "reject payloads containing records.jsonl or raw output fields"
+    ],
+    "tamper_note": "Hashes make the share package tamper-evident after creation."
+  },
+  "privacy": {
+    "raw_outputs_excluded": true,
+    "excluded_files": [
+      "records.jsonl"
+    ],
+    "note": "Leaderboard payloads use manifest, fingerprint, scores, reports, and summaries only. Raw model outputs are not uploaded."
+  },
+  "eligibility": {
+    "publishable": true,
+    "blockers": [],
+    "warnings": [
+      "v1/v2 are useful local-coverage suites; use v3 for frontier headroom"
+    ],
+    "pending_judge": 0
+  }
+}

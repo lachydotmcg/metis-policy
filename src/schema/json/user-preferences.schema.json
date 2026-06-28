@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://metis-policy.local/schema/user-preferences-0.1.0.json",
+  "title": "UserPreferences",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "preset"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "preset": {
+      "enum": [
+        "balanced",
+        "local_first",
+        "best_quality",
+        "cheapest",
+        "private"
+      ]
+    },
+    "local_only": {
+      "type": "boolean"
+    },
+    "cloud_only": {
+      "type": "boolean"
+    },
+    "privacy_mode": {
+      "enum": [
+        "standard",
+        "strict"
+      ]
+    },
+    "manual_route": {
+      "type": "object"
+    },
+    "acceptance_thresholds": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    }
+  },
+  "additionalProperties": false
+}

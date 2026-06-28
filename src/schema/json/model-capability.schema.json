@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://metis-policy.local/schema/model-capability-0.1.0.json",
+  "title": "ModelCapability",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "display_name",
+    "kind",
+    "available",
+    "quality",
+    "performance",
+    "cost",
+    "risks",
+    "evidence"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "local",
+        "cloud"
+      ]
+    },
+    "runtime": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "available": {
+      "type": "boolean"
+    },
+    "context_window_tokens": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "quality": {
+      "type": "object",
+      "required": [
+        "by_task_type",
+        "benchmark_categories"
+      ],
+      "properties": {
+        "mean": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "coverage_90": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "by_task_type": {
+          "type": "object"
+        },
+        "benchmark_categories": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "performance": {
+      "type": "object"
+    },
+    "hardware": {
+      "type": "object"
+    },
+    "cost": {
+      "type": "object",
+      "required": [
+        "price_source"
+      ],
+      "properties": {
+        "price_source": {
+          "enum": [
+            "not_configured",
+            "user_config",
+            "benchmark_energy_only"
+          ]
+        },
+        "local_energy_j_per_task": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cloud_price_profile_id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "risks": {
+      "type": "object",
+      "required": [
+        "caveats"
+      ],
+      "properties": {
+        "context_spill": {
+          "enum": [
+            "none",
+            "unknown",
+            "detected"
+          ]
+        },
+        "frontend_visual_judgement": {
+          "enum": [
+            "measured",
+            "needs_judge",
+            "not_measured"
+          ]
+        },
+        "saturated_benchmark": {
+          "type": "boolean"
+        },
+        "caveats": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": [
+        "id",
+        "source_type",
+        "source",
+        "summary"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "benchmark_payload",
+            "provider_account",
+            "user_preference",
+            "policy_rule"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "source_path": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "model_id": {
+          "type": "string"
+        },
+        "metric": {
+          "type": "string"
+        },
+        "value": {},
+        "unit": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

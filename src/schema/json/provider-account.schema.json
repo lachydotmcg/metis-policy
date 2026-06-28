@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://metis-policy.local/schema/provider-account-0.1.0.json",
+  "title": "ProviderAccount",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "provider",
+    "status",
+    "models",
+    "evidence"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "connected",
+        "rate_limited",
+        "quota_exhausted",
+        "not_configured"
+      ]
+    },
+    "default_model": {
+      "type": "string"
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "quality_tier",
+          "available"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "quality_tier": {
+            "enum": [
+              "frontier",
+              "standard",
+              "cheap",
+              "unknown"
+            ]
+          },
+          "context_window_tokens": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "available": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": false
+}

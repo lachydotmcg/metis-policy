@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://metis-policy.local/schema/policy-profile-0.1.0.json",
+  "title": "PolicyProfile",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "policy_version",
+    "profile_id",
+    "created_at",
+    "source",
+    "models",
+    "provider_accounts",
+    "user_preferences",
+    "notes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "policy_version": {
+      "const": "0.1.0"
+    },
+    "profile_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "metis_leaderboard_payload",
+            "manual",
+            "mixed"
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "payload_version": {
+          "type": "string"
+        },
+        "metis_version": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "suite_dir": {
+          "type": "string"
+        },
+        "suite_version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "machine": {
+      "type": "object"
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "$ref": "model-capability-0.1.0.json"
+      }
+    },
+    "provider_accounts": {
+      "type": "array",
+      "items": {
+        "$ref": "provider-account-0.1.0.json"
+      }
+    },
+    "user_preferences": {
+      "$ref": "user-preferences-0.1.0.json"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}
